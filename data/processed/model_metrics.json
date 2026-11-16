@@ -1,0 +1,48 @@
+{
+  "model_spatial_cv": {
+    "median_ape": 0.30296730206345723,
+    "r2_log": 0.529949632453173,
+    "within_factor_1_5": 0.5736040609137056,
+    "n": 394
+  },
+  "model_spatial_cv_low_volume": {
+    "median_ape": 0.6371686396322611,
+    "r2_log": -0.7647701176478676,
+    "within_factor_1_5": 0.37373737373737376,
+    "n": 99
+  },
+  "baseline_raw_simulation": {
+    "median_ape": 0.44231116446262053,
+    "r2_log": 0.1205387268918574,
+    "within_factor_1_5": 0.41878172588832485,
+    "n": 394
+  },
+  "baseline_road_class_median": {
+    "median_ape": 0.4330409356725146,
+    "r2_log": 0.35239469072666274,
+    "within_factor_1_5": 0.4467005076142132,
+    "n": 394
+  },
+  "n_sections": 394,
+  "feature_importance": {
+    "log_ff": 0.158,
+    "log_am": 0.086,
+    "log_pm": 0.251,
+    "log_am_thr": 0.026,
+    "log_pm_thr": 0.005,
+    "thr_share": 0.008,
+    "delay_am": 0.059,
+    "class_rank": 0.063,
+    "lanes": 0.174,
+    "speed": 0.07,
+    "oneway": 0.063,
+    "dist_downtown_km": 0.104
+  },
+  "calibration": {
+    "demand_scale": 0.7246698439981466,
+    "median_k": 0.09,
+    "peak_log_corr": 0.6708516332723621,
+    "n_trips": 83550,
+    "n_commuters": 121102
+  }
+}

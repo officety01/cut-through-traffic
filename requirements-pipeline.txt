@@ -1,0 +1,3 @@
+# Extra packages needed only to rebuild the data from scratch
+-r requirements.txt
+osmnx==2.1.2

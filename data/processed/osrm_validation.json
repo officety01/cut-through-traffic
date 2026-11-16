@@ -1,0 +1,7 @@
+{
+  "n_routes": 40,
+  "median_route_overlap": 1.0,
+  "share_overlap_over_90pct": 0.85,
+  "median_time_ratio_ours_vs_osrm": 0.75681082126413,
+  "median_trip_km": 13.731100000000001
+}

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/raw/
+data/interim/assign_log.txt
+data/processed/model.pkl
+.DS_Store
+pipeline/cache/
