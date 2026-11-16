@@ -24,18 +24,25 @@ for every residential street in Leon County:
 Open **https://cut-through-traffic.tyofficer.dev** in any browser. Nothing to install. The first
 load takes about 10 seconds while the road network loads.
 
-## Running the app locally (optional)
+## Running the app locally with Docker (optional)
 
-Requires Python 3.11 or newer. From the project folder:
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine
+with Compose). From the project folder:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app/streamlit_app.py          # opens http://localhost:8501
+docker compose up --build -d     # first build takes a few minutes
 ```
 
-All processed data is included in the project, so the app runs offline. The only network
-call is the address search, which uses the free OpenStreetMap geocoder.
+| Service | URL |
+|---|---|
+| Web app | http://localhost:8501 |
+| REST API | http://localhost:8000 (interactive docs at http://localhost:8000/docs) |
+
+Stop it with `docker compose down`. To run only the web app:
+`docker build -t cut-through-traffic . && docker run -p 8501:8501 cut-through-traffic`.
+
+All processed data is built into the image, so the app runs offline. The only network call
+is the address search, which uses the free OpenStreetMap geocoder.
 
 ---
 
@@ -102,11 +109,8 @@ How the model works, accuracy tables and feature importance.
 
 ## REST API (optional)
 
-The same model is available as a JSON API:
-
-```bash
-uvicorn api.main:app --port 8000      # interactive docs at http://localhost:8000/docs
-```
+The same model is available as a JSON API. `docker compose up` starts it at
+http://localhost:8000, with interactive docs at http://localhost:8000/docs.
 
 | Endpoint | Example | Returns |
 |---|---|---|
@@ -152,6 +156,7 @@ pip install -r requirements-pipeline.txt
 ./run_pipeline.sh                      # downloads OSM, LODES, FDOT, then runs steps 01–05
 python pipeline/validate_osrm.py       # optional OSRM route comparison
 ```
+Then run `docker compose up --build -d` to bake the new data into the image.
 To cover another area, edit `PLACE`, `COUNTY_FIPS`, `STATE` and `FDOT_COUNTY_NAME` in
 `pipeline/config.py`. FDOT counts are Florida-only; other states need their DOT's AADT layer.
 

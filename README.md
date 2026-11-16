@@ -9,7 +9,9 @@ which fixes would help.
 pipeline/   01_network → 02_demand → 03_counts → 04_assign → 05_model  (+ validate_osrm.py)
 app/        streamlit_app.py (UI), engine.py (data + what-if rerouting), methodology.md
 api/        main.py (FastAPI REST API)
+Dockerfile, docker-compose.yml   one image, two services (app :8501, api :8000)
 data/       interim/ + processed/ are committed so the app runs without rebuilding
 ```
 
-Quick start: `pip install -r requirements.txt && streamlit run app/streamlit_app.py`
+Run locally: `docker compose up --build -d` → web app at http://localhost:8501, REST API at
+http://localhost:8000/docs. Stop with `docker compose down`.
